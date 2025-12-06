@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Weather App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="dark-theme">
+    <div class="bg-overlay"></div>
+
+    <div class="container">
+      <header class="header">
+        <h1 class="app-title">Neon Weather</h1>
+
+        <div class="header-actions">
+          <button id="theme-toggle" class="toggle-btn">
+            🌙 Dark Neon
+          </button>
+        </div>
+      </header>
+
+      <div class="input-container">
+        <input
+          type="text"
+          id="city-input"
+          placeholder="Enter city name (e.g., Mumbai)"
+        />
+        <button id="get-weather-btn" class="primary-btn">
+          Search
+        </button>
+      </div>
+
+      <button id="use-location-btn" class="secondary-btn">
+        📍 Use My Location
+      </button>
+
+      <!-- Loader -->
+      <div id="loader" class="loader hidden">
+        <div class="spinner"></div>
+        <p>Fetching weather data...</p>
+      </div>
+
+      <!-- Error Message -->
+      <p id="error-message" class="error-msg hidden">
+        City not found or network error. Please try again.
+      </p>
+
+      <!-- Weather Info -->
+      <div id="weather-info" class="weather-card hidden">
+        <div class="weather-main">
+          <div>
+            <h2 id="city-name" class="city-name"></h2>
+            <p id="temperature" class="temperature"></p>
+            <p id="description" class="description"></p>
+            <p id="extra-details" class="extra-details"></p>
+          </div>
+
+          <div class="weather-animation clear">
+            <div class="sun"></div>
+            <div class="cloud"></div>
+            <div class="rain"></div>
+            <div class="snow"></div>
+            <div class="fog"></div>
+          </div>
+        </div>
+
+        <div class="aqi-card">
+          <h3>Air Quality Index</h3>
+          <p id="aqi-value" class="aqi-value">--</p>
+          <p id="aqi-status" class="aqi-status">--</p>
+        </div>
+
+        <section class="forecast-section">
+          <h3>5-Day Forecast</h3>
+          <canvas id="forecastChart" width="400" height="200"></canvas>
+          <div id="forecast-list" class="forecast-list"></div>
+        </section>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
